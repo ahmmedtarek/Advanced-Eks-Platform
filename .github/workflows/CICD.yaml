@@ -45,7 +45,7 @@ jobs:
       - name: Configure aws credentials
         uses: aws-actions/configure-aws-credentials@v5
         with:
-          role-to-assume: arn:aws:iam::305018987435:role/github-actions-ecr-role
+          role-to-assume: arn:aws:iam::006209503118:role/github-actions-ecr-role
           aws-region: eu-north-1
       
       - name: Test AWS identity
