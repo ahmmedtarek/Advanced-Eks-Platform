@@ -71,28 +71,27 @@ resource "aws_iam_openid_connect_provider" "github" {
   }
 }
 
-resource "aws_iam_role" "github_actions" {
-  name = "github-actions-ecr-role"
+resource "aws_iam_user" "github_actions" {
+  name = "github-actions"
+  path = "/"
+}
 
+# Create access keys for GitHub Actions
+resource "aws_iam_access_key" "github_actions" {
+  user = aws_iam_user.github_actions.name
+}
+
+resource "aws_iam_role" "github_actions"{
+  name = "github_actions_role"
   assume_role_policy = jsonencode({
     Version = "2012-10-17"
-
     Statement = [
       {
         Effect = "Allow"
-
         Principal = {
-          Federated = aws_iam_openid_connect_provider.github.arn
+           AWS = aws_iam_user.github_actions.arn
         }
-
-        Action = "sts:AssumeRoleWithWebIdentity"
-
-        Condition = {
-            StringEquals = {
-                "token.actions.githubusercontent.com:aud" = "sts.amazonaws.com"
-                "token.actions.githubusercontent.com:sub" = "repo:ahmmedtarek@182046826/Advanced-Eks-Platform@1377328342:ref:refs/heads/main"
-            }
-        }
+        Action = "sts:AssumeRole"
       }
     ]
   })
@@ -139,6 +138,33 @@ resource "aws_iam_policy" "github_actions_ecr" {
 resource "aws_iam_role_policy_attachment" "github_actions_ecr" {
   role       = aws_iam_role.github_actions.name
   policy_arn = aws_iam_policy.github_actions_ecr.arn
+}
+
+resource "aws_iam_policy" "assume_role_policy" {
+  name        = "assume-role-policy"
+  description = "Allow GitHub Actions IAM user to assume its ECR role"
+
+  policy = jsonencode({
+    Version = "2012-10-17"
+
+    Statement = [
+      {
+        Effect = "Allow"
+
+        Action = [
+          "sts:AssumeRole"
+        ]
+
+        Resource = aws_iam_role.github_actions.arn
+      }
+    ]
+  })
+}
+
+
+resource "aws_iam_user_policy_attachment" "assume_role_attachment" {
+  user       = aws_iam_user.github_actions.name
+  policy_arn = aws_iam_policy.assume_role_policy.arn
 }
 
 data "aws_eks_cluster" "ebs_csi" {
