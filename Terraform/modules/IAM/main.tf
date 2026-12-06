@@ -152,7 +152,8 @@ resource "aws_iam_policy" "assume_role_policy" {
         Effect = "Allow"
 
         Action = [
-          "sts:AssumeRole"
+          "sts:AssumeRole",
+          "sts:TagSession"
         ]
 
         Resource = aws_iam_role.github_actions.arn
