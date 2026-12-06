@@ -1,9 +1,9 @@
 terraform {
-  backend "s3"{
-    bucket = "backend-bucket-tf-11"
+  backend "s3" {
+    bucket         = "backend-bucket-tf-1234"
     dynamodb_table = "state-lock"
-    key = "global/mystatefile/terraform.tfstate"
-    region = "eu-north-1"
+    key            = "global/mystatefile/terraform.tfstate"
+    region         = "eu-north-1"
   }
   required_providers {
     aws = {

@@ -1,7 +1,7 @@
 #to create a backend for the tfstate we need to create an enabled versioning - encryption s3 bucket
 
 resource "aws_s3_bucket" "backend-bucket"{
-    bucket = "backend-bucket-tf-11"
+    bucket = "backend-bucket-tf-1234"
     versioning {
         enabled = true
     }
