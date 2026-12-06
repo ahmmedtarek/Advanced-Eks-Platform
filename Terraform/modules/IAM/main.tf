@@ -91,8 +91,10 @@ resource "aws_iam_role" "github_actions"{
         Principal = {
            AWS = aws_iam_user.github_actions.arn
         }
-        Action = "sts:AssumeRole",
-                "sts:TagSession"
+        Action = [
+              "sts:AssumeRole",
+              "sts:TagSession"
+            ]
       }
     ]
   })
