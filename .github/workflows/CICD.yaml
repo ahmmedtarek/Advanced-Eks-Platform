@@ -93,8 +93,8 @@ jobs:
       - name: Update image tags in GitOps repository
         run: |
           cd gitops
-          sed -i "s|image:.*|image: 305018987435.dkr.ecr.eu-north-1.amazonaws.com/backend:${{ github.sha }}|g" k8s/deployments/backend-deployment.yaml
-          sed -i "s|image:.*|image: 305018987435.dkr.ecr.eu-north-1.amazonaws.com/frontend:${{ github.sha }}|g" k8s/deployments/frontend-deployment.yaml
+          sed -i "s|image:.*|image: 006209503118.dkr.ecr.eu-north-1.amazonaws.com/backend:${{ github.sha }}|g" k8s/deployments/backend-deployment.yaml
+          sed -i "s|image:.*|image: 006209503118.dkr.ecr.eu-north-1.amazonaws.com/frontend:${{ github.sha }}|g" k8s/deployments/frontend-deployment.yaml
           git add k8s/deployments/backend-deployment.yaml k8s/deployments/frontend-deployment.yaml
           git commit -m "Update image tags to ${{ github.sha }}"
           git push origin main
