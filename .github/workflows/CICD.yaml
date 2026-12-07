@@ -41,18 +41,7 @@ jobs:
           curl -i localhost:8080/api/ready  
           docker rm -f backend frontend
           docker network rm test-network
-      - name: Debug GitHub OIDC claims
-        uses: actions/github-script@v7
-        with:
-          script: |
-            const token = await core.getIDToken('sts.amazonaws.com');
-            const payload = JSON.parse(
-              Buffer.from(token.split('.')[1], 'base64').toString()
-            );
 
-            console.log('Issuer:', payload.iss);
-            console.log('Audience:', JSON.stringify(payload.aud));
-            console.log('Subject:', payload.sub);
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v4
         with:
