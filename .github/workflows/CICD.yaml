@@ -95,4 +95,4 @@ jobs:
           sed -i "s|image:.*|image: 006209503118.dkr.ecr.eu-north-1.amazonaws.com/frontend:${{ github.sha }}|g" k8s/deployments/frontend-deployment.yaml
           git add k8s/deployments/backend-deployment.yaml k8s/deployments/frontend-deployment.yaml
           git commit -m "Update image tags to ${{ github.sha }}"
-          git push origin main
+          git push origin main 
