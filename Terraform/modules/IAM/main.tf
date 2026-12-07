@@ -141,10 +141,6 @@ resource "aws_iam_role_policy_attachment" "github_actions_ecr" {
 }
 
 
-resource "aws_iam_user_policy_attachment" "assume_role_attachment" {
-  user       = aws_iam_user.github_actions.name
-  policy_arn = aws_iam_policy.assume_role_policy.arn
-}
 
 data "aws_eks_cluster" "ebs_csi" {
   name = var.cluster_name
