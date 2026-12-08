@@ -33,7 +33,6 @@
       event.preventDefault();
 
       const itemName = nameInput.value.trim();
-
       if (!itemName) return;
 
       const response = await fetch('/api/items', {
