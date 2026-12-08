@@ -31,7 +31,7 @@ resource "aws_db_instance" "postgres" {
 
   backup_retention_period = 1
 
-  deletion_protection = false
+  deletion_protection = true
   skip_final_snapshot = true
   final_snapshot_identifier = "devops-postgres-final"
 
