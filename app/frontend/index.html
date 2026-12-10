@@ -24,9 +24,11 @@
       const response = await fetch('/api/items');
       const items = await response.json();
 
-      list.innerHTML = items
-        .map(item => `<li>${item.name}</li>`)
-        .join('');
+      list.replaceChildren(...items.map(item => {
+      const li = document.createElement('li');
+      li.textContent = item.name;
+      return li;
+      }));
     }
 
     form.addEventListener('submit', async (event) => {
