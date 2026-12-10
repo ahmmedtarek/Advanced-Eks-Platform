@@ -35,7 +35,6 @@ module "RDS" {
   aws_subnet_1      = "subnet-0e99174106ba3fd33"
   aws_subnet_2      = "subnet-0195961bbef7670e5"
   db_name           = "postgres"
-  db_password       = "postgres123"
   db_username       = "postgres123"
   db_port           = "5432"
   security_group_id = module.sg.security_group_id
