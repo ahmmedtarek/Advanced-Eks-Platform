@@ -1,4 +1,4 @@
-FROM nginx:latest
+FROM nginx:stable-alpine3.24-perl
 COPY index.html /usr/share/nginx/html
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 EXPOSE 8080
