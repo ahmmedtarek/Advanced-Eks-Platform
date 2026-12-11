@@ -1,0 +1,43 @@
+services:
+  db:
+    image: postgres:latest
+    container_name: db
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U $POSTGRES_USER -d $POSTGRES_DB"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    volumes:
+      - db_volume:/var/lib/postgresql/data
+    networks:
+      - internal
+  frontend:
+    build: ../app/frontend
+    image: frontend:${GITHUB_SHA}
+    container_name: frontend
+    networks:
+      - internal
+  backend:
+    build: ../app/backend
+    image: backend:${GITHUB_SHA}
+    container_name: backend
+    environment:
+      DB_HOST: db
+      DB_USER: ${POSTGRES_USER}
+      DB_PASSWORD: ${POSTGRES_PASSWORD}
+      DB_NAME: ${POSTGRES_DB}
+      DB_PORT: 5432
+    networks:
+      - internal
+    depends_on:
+      db:
+        condition: service_healthy
+networks:
+  internal:
+    driver: bridge
+volumes:
+  db_volume:
