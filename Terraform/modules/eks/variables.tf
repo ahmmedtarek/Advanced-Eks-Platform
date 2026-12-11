@@ -18,3 +18,8 @@ variable "principal_arn" {
 variable "policy_arn" {
     type = string
 }
+
+variable "cluster_name" {
+  type    = string
+  default = "devops-eks-cluster"
+}

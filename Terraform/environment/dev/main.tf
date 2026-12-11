@@ -19,6 +19,15 @@ module "eks" {
   aws_iam_role_worker_role_arn = module.IAM.aws_iam_role_worker_role_arn
   principal_arn                = "arn:aws:iam::006209503118:user/ahmmedtarek"
   policy_arn                   = "arn:aws:eks::aws:cluster-access-policy/AmazonEKSClusterAdminPolicy"
+  depends_on                   = [module.IAM]
+}
+
+module "eks_addons" {
+  source          = "../../modules/eks-addons"
+  cluster_name    = module.eks.cluster_name
+  oidc_issuer_url = module.eks.oidc_issuer_url
+
+  depends_on = [module.eks] # add-ons need worker nodes to become ACTIVE
 }
 
 module "ecr" {

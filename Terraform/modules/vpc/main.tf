@@ -13,6 +13,8 @@ resource "aws_subnet" "public_1"{
     availability_zone = "eu-north-1a"
     tags = {
         Name = "main-public-subnet-1"
+        "kubernetes.io/role/elb"                  = "1"
+        "kubernetes.io/cluster/devops-eks-cluster" = "shared"
     }
 }
 
@@ -22,6 +24,8 @@ resource "aws_subnet" "public_2" {
     availability_zone = "eu-north-1b"
     tags = {
         Name = "main-public-subnet-2"
+        "kubernetes.io/role/elb"                  = "1"
+        "kubernetes.io/cluster/devops-eks-cluster" = "shared"
     }
 }
 
@@ -31,6 +35,8 @@ resource "aws_subnet" "private_1" {
     availability_zone = "eu-north-1a"
     tags = {
         Name = "main-private-subnet-1"
+        "kubernetes.io/role/internal-elb"          = "1"
+        "kubernetes.io/cluster/devops-eks-cluster" = "shared"
     }
 }
 
@@ -40,6 +46,8 @@ resource "aws_subnet" "private_2" {
     availability_zone = "eu-north-1b"
     tags = {
         Name = "main-private-subnet-2"
+        "kubernetes.io/role/internal-elb"          = "1"
+        "kubernetes.io/cluster/devops-eks-cluster" = "shared"
     }
 }
 

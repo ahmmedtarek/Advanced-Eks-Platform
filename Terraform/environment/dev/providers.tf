@@ -10,6 +10,9 @@ terraform {
       source  = "hashicorp/aws"
       version = "6.65.0"
     }
+    tls = {
+      source = "hashicorp/tls"
+    }
   }
 }
 
@@ -17,3 +20,8 @@ terraform {
 provider "aws" {
   region = "eu-north-1"
 }
+
+provider "tls" {
+  
+}
+
