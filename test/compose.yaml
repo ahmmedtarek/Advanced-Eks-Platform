@@ -1,13 +1,13 @@
 services:
   db:
-    image: postgres:latest
+    image: postgres:16
     container_name: db
     environment:
       POSTGRES_DB: ${POSTGRES_DB}
       POSTGRES_USER: ${POSTGRES_USER}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U $POSTGRES_USER -d $POSTGRES_DB"]
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U $$POSTGRES_USER -d $$POSTGRES_DB"]
       interval: 5s
       timeout: 5s
       retries: 20
@@ -16,21 +16,36 @@ services:
     networks:
       - internal
   frontend:
-    build: ../app/frontend
-    image: frontend:${GITHUB_SHA}
+    image: frontend:${GITHUB_SHA:-local}
+    build: 
+      context: ../app/frontend
     container_name: frontend
+    ports:
+      - "8080:8080"
     networks:
       - internal
+    depends_on:
+      backend:
+        condition: service_healthy
   backend:
-    build: ../app/backend
-    image: backend:${GITHUB_SHA}
+    image: backend:${GITHUB_SHA:-local}
+    build: 
+      context: ../app/backend
     container_name: backend
+    ports:
+      - "8000:8000"
     environment:
       DB_HOST: db
       DB_USER: ${POSTGRES_USER}
       DB_PASSWORD: ${POSTGRES_PASSWORD}
       DB_NAME: ${POSTGRES_DB}
       DB_PORT: 5432
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/ready')"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 10s
     networks:
       - internal
     depends_on:
