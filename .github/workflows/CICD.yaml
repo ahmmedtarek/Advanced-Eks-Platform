@@ -91,6 +91,7 @@ jobs:
 
   update-gitops:
     needs: CI
+    permissions: {}
     runs-on: ubuntu-latest
 
     steps:
