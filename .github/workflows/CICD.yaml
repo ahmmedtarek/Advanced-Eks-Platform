@@ -4,7 +4,9 @@ on:
     branches:
       - main
   workflow_dispatch:
-
+concurrency:
+  group: "3-tier application CICD"
+  cancel-in-progress: true
 permissions:
   id-token: write
   contents: read
