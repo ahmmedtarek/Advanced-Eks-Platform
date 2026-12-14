@@ -114,3 +114,10 @@ resource "aws_eks_addon" "vpc_cni" {
 
   depends_on = [aws_iam_role_policy_attachment.vpc_cni]
 }
+
+# ---- Metrics Server ----
+resource "aws_eks_addon" "metrics_server" {
+  cluster_name  = var.cluster_name
+  addon_name    = "metrics-server"
+  addon_version = "v0.9.1-eksbuild.1"
+}
