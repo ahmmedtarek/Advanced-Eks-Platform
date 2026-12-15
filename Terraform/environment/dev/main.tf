@@ -2,10 +2,6 @@ module "vpc" {
   source = "../../modules/vpc"
 }
 
-module "backend" {
-  source = "../../modules/backend"
-}
-
 module "IAM" {
   source                          = "../../modules/IAM"
   aws_ecr_repository_frontend_arn = module.ecr.aws_ecr_repository_frontend_arn
@@ -41,8 +37,8 @@ module "sg" {
 
 module "RDS" {
   source            = "../../modules/Rds"
-  aws_subnet_1      = "subnet-0e99174106ba3fd33"
-  aws_subnet_2      = "subnet-0195961bbef7670e5"
+  aws_subnet_1      = module.vpc.private_subnet_ids[0]
+  aws_subnet_2      = module.vpc.private_subnet_ids[1]
   db_name           = "postgres"
   db_username       = "postgres123"
   db_port           = "5432"

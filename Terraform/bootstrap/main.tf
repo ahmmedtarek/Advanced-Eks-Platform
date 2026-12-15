@@ -1,0 +1,13 @@
+terraform {
+  required_providers {
+    aws = { source = "hashicorp/aws", version = "6.65.0" }
+  }
+}
+
+provider "aws" {
+  region = "eu-north-1"
+}
+
+module "backend" {
+  source = "../modules/backend"
+}
