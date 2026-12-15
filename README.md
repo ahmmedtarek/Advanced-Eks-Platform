@@ -430,22 +430,12 @@ Setting an AWS Budget alert is strongly recommended.
 
 Choices made to keep this a manageable learning project, and what I would do next:
 
-- **Trivy** gates on fixable CRITICAL findings only, and the scanner image is not version-pinned. Next: gate on HIGH
-  too and pin the version.
-- **Container hardening:** the backend runs as a non-root user, but the frontend nginx image runs as root, and the pods
-  have no `securityContext` (read-only filesystem, dropped capabilities).
 - **Availability:** the HPAs allow one replica at minimum, there is a single NAT gateway, and RDS is single-AZ with
-  one day of backups.
-- **Database TLS:** the connection uses the default SSL mode without certificate verification. Next: mount the RDS
-  CA bundle and use `verify-full`.
+  one day of backups for cost reasons.
 - **Secrets:** the cluster secret is created by a script. Next: External Secrets Operator syncing from Secrets Manager.
 - **In-cluster encryption:** TLS ends at the ALB, and traffic to pods is plain HTTP.
-- **Terraform automation:** no pipeline yet. Next: `fmt`, `validate`, security scanning and `plan` on pull requests,
-  and `apply` on merge.
 - **Image tag updates** use `sed`. Next: `yq` or Kustomize for safer edits.
 - **ACM certificate and DNS** are created by hand. Next: manage them in Terraform, or use external-dns.
-- **Observability:** the stack is installed, but application metrics, custom dashboards and alert rules still need to
-  be added.
 - **Access:** ArgoCD and Grafana are reachable only through `kubectl port-forward`, and the EKS API endpoint is public.
 
 ## Related repository

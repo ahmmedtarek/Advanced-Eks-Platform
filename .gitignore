@@ -3,3 +3,4 @@
 *.tfstate.*
 *.tfvars
 /test/.env
+/docs/
